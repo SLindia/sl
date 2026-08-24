@@ -1,0 +1,1193 @@
+```css
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: #f5f7fa;
+
+    color: #222;
+
+    line-height: 1.6;
+}
+
+
+a {
+    text-decoration: none;
+
+    color: inherit;
+}
+
+
+img {
+    max-width: 100%;
+
+    height: auto;
+}
+
+
+
+/* =========================================================
+   MAIN HEADER
+   ========================================================= */
+
+.site-header {
+
+    width: 100%;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+}
+
+
+.header-container {
+
+    max-width: 1400px;
+
+    min-height: 90px;
+
+    margin: auto;
+
+    padding: 15px 40px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 35px;
+}
+
+
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
+.logo-link {
+
+    display: flex;
+
+    align-items: center;
+
+    margin-right: 20px;
+}
+
+
+.sl-chennai-logo {
+
+    width: 180px;
+
+    height: auto;
+
+    display: block;
+}
+
+
+
+/* =========================================================
+   HOME LINK
+   ========================================================= */
+
+.home-link {
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+.home-link:hover {
+
+    color: #005baa;
+}
+
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+.main-nav {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+
+    margin-left: auto;
+}
+
+
+.main-nav > a,
+.login-menu {
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    transition: 0.2s;
+
+    white-space: nowrap;
+}
+
+
+.main-nav > a:hover,
+.login-menu:hover {
+
+    color: #005baa;
+}
+
+
+
+/* =========================================================
+   DROPDOWN
+   ========================================================= */
+
+.nav-dropdown {
+
+    position: relative;
+}
+
+
+.login-menu {
+
+    display: block;
+}
+
+
+.dropdown-menu {
+
+    position: absolute;
+
+    top: calc(100% + 15px);
+
+    right: 0;
+
+    min-width: 200px;
+
+    background: #ffffff;
+
+    border-radius: 7px;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.15);
+
+    padding: 8px 0;
+
+    display: none;
+
+    z-index: 2000;
+}
+
+
+.dropdown-menu::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -8px;
+
+    right: 20px;
+
+    width: 15px;
+
+    height: 15px;
+
+    background: #ffffff;
+
+    transform: rotate(45deg);
+}
+
+
+.dropdown-menu a {
+
+    position: relative;
+
+    display: block;
+
+    padding: 11px 18px;
+
+    color: #333;
+
+    white-space: nowrap;
+
+    z-index: 1;
+}
+
+
+.dropdown-menu a:hover {
+
+    background: #f2f6fa;
+
+    color: #0067b1;
+}
+
+
+.nav-dropdown:hover .dropdown-menu {
+
+    display: block;
+}
+
+
+
+/* =========================================================
+   COMPANY INFORMATION
+   ========================================================= */
+
+.company-info {
+
+    width: 100%;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+
+.company-info-container {
+
+    max-width: 1000px;
+
+    margin: auto;
+
+    padding: 22px 30px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 80px;
+}
+
+
+.company-stat {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.company-stat strong {
+
+    color: #0067b1;
+
+    font-size: 22px;
+
+    font-weight: 700;
+}
+
+
+.company-stat span {
+
+    color: #555;
+
+    font-size: 14px;
+}
+
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 680px;
+
+    min-height: 600px;
+
+    overflow: hidden;
+
+    background: #111;
+}
+
+
+
+/* =========================================================
+   HERO SLIDES
+   ========================================================= */
+
+.hero-slide {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    opacity: 0;
+
+    animation-name: heroFade;
+
+    animation-duration: 28s;
+
+    animation-timing-function: ease-in-out;
+
+    animation-iteration-count: infinite;
+
+    animation-fill-mode: both;
+
+    overflow: hidden;
+}
+
+
+.hero-slide img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    display: block;
+
+    animation-name: heroZoom;
+
+    animation-duration: 28s;
+
+    animation-timing-function: ease-in-out;
+
+    animation-iteration-count: infinite;
+
+    animation-fill-mode: both;
+}
+
+
+
+/* =========================================================
+   INDIVIDUAL SLIDE TIMING
+   ========================================================= */
+
+.hero-slide-1 {
+
+    animation-delay: 0s;
+}
+
+
+.hero-slide-1 img {
+
+    animation-delay: 0s;
+}
+
+
+.hero-slide-2 {
+
+    animation-delay: 4s;
+}
+
+
+.hero-slide-2 img {
+
+    animation-delay: 4s;
+}
+
+
+.hero-slide-3 {
+
+    animation-delay: 8s;
+}
+
+
+.hero-slide-3 img {
+
+    animation-delay: 8s;
+}
+
+
+.hero-slide-4 {
+
+    animation-delay: 12s;
+}
+
+
+.hero-slide-4 img {
+
+    animation-delay: 12s;
+}
+
+
+.hero-slide-5 {
+
+    animation-delay: 16s;
+}
+
+
+.hero-slide-5 img {
+
+    animation-delay: 16s;
+}
+
+
+.hero-slide-6 {
+
+    animation-delay: 20s;
+}
+
+
+.hero-slide-6 img {
+
+    animation-delay: 20s;
+}
+
+
+.hero-slide-7 {
+
+    animation-delay: 24s;
+}
+
+
+.hero-slide-7 img {
+
+    animation-delay: 24s;
+}
+
+
+
+/* =========================================================
+   FADE TRANSITION
+   ========================================================= */
+
+@keyframes heroFade {
+
+    0% {
+
+        opacity: 0;
+
+    }
+
+    5% {
+
+        opacity: 1;
+
+    }
+
+    14% {
+
+        opacity: 1;
+
+    }
+
+    19% {
+
+        opacity: 0;
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+    }
+}
+
+
+
+/* =========================================================
+   IMAGE ZOOM EFFECT
+   ========================================================= */
+
+@keyframes heroZoom {
+
+    0% {
+
+        transform: scale(1);
+
+    }
+
+    100% {
+
+        transform: scale(1.08);
+
+    }
+}
+
+
+
+/* =========================================================
+   HERO OVERLAY
+   ========================================================= */
+
+.hero-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 5;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.78) 0%,
+            rgba(0, 0, 0, 0.48) 40%,
+            rgba(0, 0, 0, 0.12) 100%
+        );
+}
+
+
+
+/* =========================================================
+   HERO CONTENT
+   ========================================================= */
+
+.hero-content {
+
+    position: relative;
+
+    z-index: 10;
+
+    width: 100%;
+
+    max-width: 1400px;
+
+    height: 100%;
+
+    margin: auto;
+
+    padding: 100px 60px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    color: #ffffff;
+}
+
+
+.hero-label {
+
+    display: inline-block;
+
+    margin-bottom: 15px;
+
+    color: #42b9ed;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    letter-spacing: 4px;
+}
+
+
+.hero-content h1 {
+
+    font-size: 58px;
+
+    line-height: 1.12;
+
+    margin-bottom: 25px;
+
+    font-weight: 700;
+}
+
+
+.hero-content p {
+
+    max-width: 720px;
+
+    margin-bottom: 12px;
+
+    color: #f1f1f1;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+}
+
+
+
+/* =========================================================
+   PRIMARY BUTTON
+   ========================================================= */
+
+.primary-button {
+
+    display: inline-block;
+
+    width: fit-content;
+
+    margin-top: 25px;
+
+    padding: 13px 28px;
+
+    background: #005baa;
+
+    color: #ffffff;
+
+    border-radius: 5px;
+
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+
+.primary-button:hover {
+
+    background: #003f78;
+
+    transform: translateY(-2px);
+}
+
+
+
+/* =========================================================
+   INTRODUCTION
+   ========================================================= */
+
+.introduction {
+
+    max-width: 1000px;
+
+    margin: auto;
+
+    padding: 90px 30px;
+
+    text-align: center;
+}
+
+
+.introduction h2 {
+
+    font-size: 32px;
+
+    margin-bottom: 20px;
+
+    color: #111827;
+}
+
+
+.introduction p {
+
+    color: #555;
+
+    font-size: 17px;
+
+    line-height: 1.8;
+}
+
+
+
+/* =========================================================
+   PRODUCTS SECTION
+   ========================================================= */
+
+.products-section {
+
+    padding: 100px 40px;
+
+    background: #ffffff;
+}
+
+
+.products-heading {
+
+    max-width: 1000px;
+
+    margin: 0 auto 55px;
+
+    text-align: center;
+}
+
+
+.products-heading span {
+
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    color: #0067b1;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+
+.products-heading h2 {
+
+    margin-bottom: 18px;
+
+    font-size: 40px;
+
+    line-height: 1.2;
+
+    color: #111827;
+}
+
+
+.products-heading p {
+
+    max-width: 800px;
+
+    margin: auto;
+
+    color: #666;
+
+    font-size: 17px;
+}
+
+
+
+/* =========================================================
+   PRODUCT GRID
+   ========================================================= */
+
+.products-grid {
+
+    max-width: 1250px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 28px;
+}
+
+
+
+/* =========================================================
+   PRODUCT CARD
+   ========================================================= */
+
+.product-card {
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.06);
+
+    transition: 0.35s;
+}
+
+
+.product-card:hover {
+
+    transform: translateY(-8px);
+
+    border-color: #35b7ed;
+
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.12);
+}
+
+
+
+/* =========================================================
+   PRODUCT IMAGE
+   ========================================================= */
+
+.product-image {
+
+    width: 100%;
+
+    height: 230px;
+
+    overflow: hidden;
+
+    background: #eef2f6;
+}
+
+
+.product-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: 0.4s;
+}
+
+
+.product-card:hover .product-image img {
+
+    transform: scale(1.06);
+}
+
+
+
+/* =========================================================
+   PRODUCT CONTENT
+   ========================================================= */
+
+.product-content {
+
+    padding: 30px;
+}
+
+
+.product-number {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #0067b1;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+
+.product-content h3 {
+
+    margin-bottom: 12px;
+
+    font-size: 27px;
+
+    color: #111827;
+}
+
+
+.product-content p {
+
+    min-height: 78px;
+
+    color: #666;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+}
+
+
+
+/* =========================================================
+   KNOW MORE
+   ========================================================= */
+
+.know-more {
+
+    display: inline-block;
+
+    margin-top: 20px;
+
+    color: #0067b1;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    transition: 0.25s;
+}
+
+
+.know-more:hover {
+
+    color: #003f78;
+
+    transform: translateX(5px);
+}
+
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.site-footer {
+
+    padding: 30px;
+
+    text-align: center;
+
+    background: #111827;
+
+    color: #ffffff;
+}
+
+
+.site-footer p {
+
+    margin: 5px;
+}
+
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .header-container {
+
+        flex-wrap: wrap;
+
+        gap: 20px;
+    }
+
+
+    .main-nav {
+
+        order: 3;
+
+        width: 100%;
+
+        justify-content: center;
+
+        margin-left: 0;
+    }
+
+
+    .company-info-container {
+
+        gap: 40px;
+    }
+
+
+    .hero {
+
+        height: 600px;
+    }
+
+
+    .hero-content {
+
+        padding: 70px 40px;
+    }
+
+
+    .hero-content h1 {
+
+        font-size: 46px;
+    }
+
+
+    .products-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .header-container {
+
+        padding: 15px 20px;
+
+        justify-content: center;
+    }
+
+
+    .logo-link {
+
+        width: 100%;
+
+        justify-content: center;
+
+        margin-right: 0;
+    }
+
+
+    .sl-chennai-logo {
+
+        width: 160px;
+    }
+
+
+    .home-link {
+
+        display: none;
+    }
+
+
+    .main-nav {
+
+        gap: 15px;
+
+        flex-wrap: wrap;
+    }
+
+
+    .main-nav > a,
+    .login-menu {
+
+        font-size: 14px;
+    }
+
+
+    .company-info-container {
+
+        padding: 18px 15px;
+
+        flex-direction: column;
+
+        gap: 12px;
+    }
+
+
+    .company-stat {
+
+        width: 100%;
+
+        justify-content: center;
+    }
+
+
+    .hero {
+
+        height: 600px;
+
+        min-height: 600px;
+    }
+
+
+    .hero-content {
+
+        padding: 50px 25px;
+
+        justify-content: center;
+    }
+
+
+    .hero-content h1 {
+
+        font-size: 36px;
+    }
+
+
+    .hero-content p {
+
+        font-size: 15px;
+    }
+
+
+    .hero-label {
+
+        font-size: 12px;
+
+        letter-spacing: 3px;
+    }
+
+
+    .primary-button {
+
+        padding: 12px 22px;
+    }
+
+
+    .introduction {
+
+        padding: 65px 25px;
+    }
+
+
+    .introduction h2 {
+
+        font-size: 28px;
+    }
+
+
+    .introduction p {
+
+        font-size: 16px;
+    }
+
+
+    .products-section {
+
+        padding: 70px 25px;
+    }
+
+
+    .products-heading h2 {
+
+        font-size: 32px;
+    }
+
+
+    .products-heading p {
+
+        font-size: 16px;
+    }
+
+
+    .products-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .product-image {
+
+        height: 220px;
+    }
+
+
+    .dropdown-menu {
+
+        right: auto;
+
+        left: 50%;
+
+        transform: translateX(-50%);
+    }
+
+}
+```
